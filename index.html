@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Cuenta regresiva ❤️</title>
+
+<style>
+body{
+    margin:0;
+    min-height:100vh;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    background:linear-gradient(135deg,#ffdde1,#ee9ca7);
+    font-family:Arial, Helvetica, sans-serif;
+}
+
+.contenedor{
+    background:rgba(255,255,255,.95);
+    padding:40px;
+    border-radius:25px;
+    text-align:center;
+    box-shadow:0 10px 30px rgba(0,0,0,.25);
+    max-width:650px;
+    width:90%;
+}
+
+img{
+    width:300px;
+    max-width:100%;
+    border-radius:20px;
+    margin-bottom:25px;
+    box-shadow:0 8px 20px rgba(0,0,0,.25);
+}
+
+h1{
+    color:#d6336c;
+    font-size:42px;
+    margin-bottom:25px;
+}
+
+#contador{
+    display:flex;
+    justify-content:center;
+    gap:20px;
+    flex-wrap:wrap;
+}
+
+.bloque{
+    background:#d6336c;
+    color:white;
+    padding:20px;
+    border-radius:15px;
+    min-width:100px;
+}
+
+.numero{
+    font-size:48px;
+    font-weight:bold;
+}
+
+.texto{
+    font-size:18px;
+}
+
+#mensaje{
+    margin-top:30px;
+    font-size:34px;
+    color:#d6336c;
+    font-weight:bold;
+}
+</style>
+</head>
+
+<body>
+
+<div class="contenedor">
+
+    <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSW9r5mw74N8HxsE0Dp03iP1e1Hi7x_opdSuwJfq2rdSw&s=10" alt="Nuestra cita">
+
+    <h1>❤️ ¿Cuánto falta para nuestra cita? ❤️</h1>
+
+    <div id="contador">
+        <div class="bloque">
+            <div id="dias" class="numero">0</div>
+            <div class="texto">Días</div>
+        </div>
+
+        <div class="bloque">
+            <div id="horas" class="numero">0</div>
+            <div class="texto">Horas</div>
+        </div>
+
+        <div class="bloque">
+            <div id="minutos" class="numero">0</div>
+            <div class="texto">Minutos</div>
+        </div>
+
+        <div class="bloque">
+            <div id="segundos" class="numero">0</div>
+            <div class="texto">Segundos</div>
+        </div>
+    </div>
+
+    <div id="mensaje"></div>
+
+</div>
+
+<script>
+
+// Fecha objetivo:
+// Viernes 31 de julio a las 21:00
+// IMPORTANTE: cambiá el año si corresponde.
+const fechaObjetivo = new Date("2026-07-31T21:00:00");
+
+function actualizar(){
+
+    const ahora = new Date();
+    const diferencia = fechaObjetivo - ahora;
+
+    if(diferencia <= 0){
+        document.getElementById("contador").style.display="none";
+        document.getElementById("mensaje").innerHTML=
+        "❤️ ¡Llegó el día de nuestra cita! ❤️";
+        clearInterval(intervalo);
+        return;
+    }
+
+    const dias = Math.floor(diferencia/(1000*60*60*24));
+    const horas = Math.floor((diferencia%(1000*60*60*24))/(1000*60*60));
+    const minutos = Math.floor((diferencia%(1000*60*60))/(1000*60));
+    const segundos = Math.floor((diferencia%(1000*60))/1000);
+
+    document.getElementById("dias").textContent=dias;
+    document.getElementById("horas").textContent=horas;
+    document.getElementById("minutos").textContent=minutos;
+    document.getElementById("segundos").textContent=segundos;
+}
+
+actualizar();
+const intervalo=setInterval(actualizar,1000);
+
+</script>
+
+</body>
+</html>
